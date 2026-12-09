@@ -21,7 +21,7 @@ GameZone is a modern, responsive browser arcade featuring **7 playable games** b
    ```env
    GEMINI_API_KEY=your_gemini_api_key_here
    GEMINI_MODEL=gemini-3.5-flash-lite
-   PORT=3000
+   PORT=4545
    ```
    *(`.env` is listed in `.gitignore` so your key is never committed to GitHub.)*
 
@@ -29,7 +29,7 @@ GameZone is a modern, responsive browser arcade featuring **7 playable games** b
    ```bash
    node server.js
    ```
-3. Open `http://127.0.0.1:3000/` in your browser. The header badge will display **Gemini AI · Live**.
+3. Open `http://127.0.0.1:4545/` in your browser. The header badge will display **Gemini AI · Live**.
 
 > Static mode (`index.html` via `file://` or any static server) also works with full offline/fallback gameplay.
 

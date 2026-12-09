@@ -7,7 +7,7 @@ const path = require("path");
 const ROOT_DIR = __dirname;
 loadDotEnv(path.join(ROOT_DIR, ".env"));
 
-const PORT = Number(process.env.PORT || 3000);
+const PORT = Number(process.env.PORT || 4545);
 const DEFAULT_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const FALLBACK_MODELS = ["gemini-flash-lite-latest", "gemini-flash-latest"];
 
@@ -422,7 +422,7 @@ function serveStatic(req, res, urlPath) {
     const ext = path.extname(resolved).toLowerCase();
     res.writeHead(200, {
       "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
-      "Cache-Control": "no-cache"
+      "Cache-Control": ext === ".html" ? "no-store, no-cache, must-revalidate" : "no-cache"
     });
     fs.createReadStream(resolved).pipe(res);
   });
@@ -436,7 +436,16 @@ const server = http.createServer((req, res) => {
   return serveStatic(req, res, reqUrl.pathname);
 });
 
+server.on("error", (err) => {
+  if (err.code === "EADDRINUSE") {
+    console.error(`Port ${PORT} is already in use by another app. Try running with another port, e.g. PORT=4600 node server.js`);
+  } else {
+    console.error("Server error:", err.message);
+  }
+  process.exit(1);
+});
+
 server.listen(PORT, () => {
-  console.log(`GameZone Arcade server running at http://127.0.0.1:${PORT}/`);
+  console.log(`GameZone Arcade server running at http://127.0.0.1:${PORT}/ (or http://localhost:${PORT}/)`);
   console.log(`Gemini API proxy: ${getApiKey() ? "Configured (" + DEFAULT_MODEL + ")" : "Not configured (add GEMINI_API_KEY in .env or in-app AI Settings)"}`);
 });
