@@ -1,0 +1,33 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/api/gemini/:action",
+      "destination": "/api/gemini?action=:action"
+    },
+    {
+      "source": "/server.js",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/package.json",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/lib/:path*",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*\\.html|/)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate"
+        }
+      ]
+    }
+  ]
+}

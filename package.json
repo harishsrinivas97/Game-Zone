@@ -1,0 +1,12 @@
+{
+  "name": "gamezone-arcade",
+  "version": "2.0.0",
+  "private": true,
+  "description": "GameZone Arcade — 7 playable HTML5/Canvas games with Gemini AI integration",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

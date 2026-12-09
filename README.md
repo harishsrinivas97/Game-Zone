@@ -31,7 +31,18 @@ GameZone is a modern, responsive browser arcade featuring **7 playable games** b
    ```
 3. Open `http://127.0.0.1:4545/` in your browser. The header badge will display **Gemini AI · Live**.
 
-> Static mode (`index.html` via `file://` or any static server) also works with full offline/fallback gameplay.
+## Deploying to Vercel
+
+This repository is pre-configured for **Vercel** (`vercel.json` + serverless `/api/gemini` function in `api/gemini.js`):
+
+1. Go to [vercel.com/new](https://vercel.com/new) and import `harishsrinivas97/Game-Zone`.
+2. Keep Framework Preset as **Other** (`vercel.json` handles routing automatically).
+3. Under **Environment Variables**, add:
+   - `GEMINI_API_KEY` = your Gemini API key
+   - `GEMINI_MODEL` = `gemini-3.5-flash-lite` (optional)
+4. Click **Deploy**. Your frontend and `/api/gemini/*` backend routes go live together.
+
+> Static-only mode (`index.html` via `file://` or GitHub Pages) also works with full offline/fallback gameplay.
 
 ## Project Structure
 
