@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameZone — Modern Web Arcade</title>
+  <meta name="description" content="Play 7 polished browser games including Cyber Snake, Neon Brick Breaker, 2048 Fusion, 3D Memory Matrix, Trivia Blitz, Rock Paper Scissors Pro, and Tic-Tac-Toe Arena." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/games.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#/" class="brand" id="brand-home" aria-label="GameZone Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="32" height="32" rx="10" fill="url(#gz-grad)" />
+            <path d="M11 21.5C11 17.5 13 14.5 16.5 14.5H19.5C23 14.5 25 17.5 25 21.5C25 23.2 23.7 24.5 22.1 24.5C21.1 24.5 20.3 23.9 19.7 23.2C19.2 22.6 18.7 22.3 18 22.3C17.3 22.3 16.8 22.6 16.3 23.2C15.7 23.9 14.9 24.5 13.9 24.5C12.3 24.5 11 23.2 11 21.5Z" fill="#0B0F19" />
+            <path d="M14.5 17.7V20.7M13 19.2H16" stroke="#38BDF8" stroke-width="1.7" stroke-linecap="round" />
+            <circle cx="21" cy="18.3" r="0.95" fill="#F43F5E" />
+            <circle cx="22.6" cy="19.9" r="0.95" fill="#10B981" />
+            <defs>
+              <linearGradient id="gz-grad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38BDF8" />
+                <stop offset="1" stop-color="#8B5CF6" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">GameZone</span>
+          <span class="brand-tag">ARCADE</span>
+        </span>
+      </a>
+
+      <div class="search-wrap" id="hub-search-wrap">
+        <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M9 15.5A6.5 6.5 0 1 0 9 2.5a6.5 6.5 0 0 0 0 13Zm8 2-3.6-3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <input type="search" id="game-search" placeholder="Search games, genres..." aria-label="Search games" autocomplete="off" />
+        <kbd class="search-kbd" title="Press / to search">/</kbd>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="ai-status-pill" id="btn-ai-settings" title="Gemini AI Configuration">
+          <span class="ai-dot" aria-hidden="true"></span>
+          <span id="ai-status-label">Gemini AI</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="btn-stats-modal" title="Stats & Achievements" aria-label="Open Stats and Achievements">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M8 21h8m-4-4v4m-5-9a5 5 0 0 0 10 0V5H7v7Zm-2-5H3v2a3 3 0 0 0 3 3h1m12-5h2v2a3 3 0 0 1-3 3h-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="badge-pill" id="achievements-count">0/8</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="btn-sound-toggle" title="Toggle Sound Effects" aria-label="Toggle Sound Effects" aria-pressed="true">
+          <svg class="sound-on-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Zm4.5 3.5a5 5 0 0 1 0 7m2.8-9.8a9 9 0 0 1 0 12.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg class="sound-off-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display:none">
+            <path d="M11 5 6 9H3v6h3l5 4V5Zm5 4 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button type="button" class="profile-chip" id="btn-profile-modal" title="Player Profile">
+          <span class="profile-avatar" id="header-avatar"></span>
+          <span class="profile-meta">
+            <span class="profile-name" id="header-player-name">Player One</span>
+            <span class="profile-level" id="header-player-level">Lv. 1 · 0 XP</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- HUB / LOBBY VIEW -->
+    <section id="hub-view" class="hub-view">
+      <!-- Hero Spotlight Banner -->
+      <section class="hero-banner" aria-label="Featured Arcade Spotlight">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            <span>7 Playable Games · Instant Play · Local Progression</span>
+          </div>
+          <h1>Play Smarter. <span class="gradient-text">Beat Your Best.</span></h1>
+          <p class="hero-subtitle">
+            Welcome to the revamped GameZone Arcade — rebuilt with crisp controls, adaptive AI, real-time Canvas physics, and instant progression across 7 handcrafted browser games.
+          </p>
+          <div class="hero-stats-row">
+            <div class="hero-stat">
+              <span class="hero-stat-val" id="stat-total-played">0</span>
+              <span class="hero-stat-lbl">Games Played</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-val" id="stat-total-wins">0</span>
+              <span class="hero-stat-lbl">Total Wins</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-val" id="stat-xp">0 XP</span>
+              <span class="hero-stat-lbl" id="stat-level-label">Rookie · Lv. 1</span>
+            </div>
+          </div>
+          <div class="hero-cta-row">
+            <button type="button" class="btn-primary" id="btn-random-game">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M13 3h4v4M3 14l4.5-4.5M17 3l-5.5 5.5M13 17h4v-4M3 6l14 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Surprise Me</span>
+            </button>
+            <button type="button" class="btn-secondary" id="btn-continue-last" style="display:none">
+              <span id="continue-last-label">Resume Last Game</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-spotlight-card" id="spotlight-card">
+          <!-- Populated dynamically by main.js -->
+        </div>
+      </section>
+
+      <!-- Category Filter & View Controls -->
+      <section class="catalog-controls" aria-label="Game categories">
+        <div class="filter-pills" id="category-filters" role="tablist">
+          <button type="button" class="filter-pill active" data-category="all" role="tab" aria-selected="true">All Games <span class="pill-count">7</span></button>
+          <button type="button" class="filter-pill" data-category="arcade" role="tab" aria-selected="false">Arcade &amp; Action <span class="pill-count">2</span></button>
+          <button type="button" class="filter-pill" data-category="puzzle" role="tab" aria-selected="false">Puzzle &amp; Brain <span class="pill-count">2</span></button>
+          <button type="button" class="filter-pill" data-category="classic" role="tab" aria-selected="false">Classic &amp; Trivia <span class="pill-count">3</span></button>
+        </div>
+        <div class="catalog-hint" id="catalog-result-count">Showing 7 games</div>
+      </section>
+
+      <!-- Games Grid -->
+      <section class="games-grid" id="games-grid" aria-label="Game Library">
+        <!-- Populated dynamically by main.js -->
+      </section>
+
+      <div class="empty-search" id="empty-search" style="display:none">
+        <p>No games matched your filter. Try clearing the search or picking another category.</p>
+        <button type="button" class="btn-secondary" id="btn-reset-filters">Show All Games</button>
+      </div>
+    </section>
+
+    <!-- ACTIVE GAME ARENA VIEW -->
+    <section id="game-view" class="game-view" style="display:none" aria-live="polite">
+      <div class="arena-header">
+        <div class="arena-left">
+          <button type="button" class="btn-back" id="btn-back-hub">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M12.5 15 7.5 10l5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Arcade Hub</span>
+          </button>
+          <div class="arena-title-group">
+            <h2 id="arena-game-title">Game Title</h2>
+            <span class="arena-genre-tag" id="arena-game-genre">Genre</span>
+          </div>
+        </div>
+
+        <div class="arena-right">
+          <div class="quick-switcher-wrap">
+            <label for="quick-game-select" class="sr-only">Switch Game</label>
+            <select id="quick-game-select" class="quick-select" aria-label="Switch to another game"></select>
+          </div>
+          <button type="button" class="btn-ghost" id="btn-how-to-play" title="How to Play">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6" />
+              <path d="M8.3 7.7a1.8 1.8 0 0 1 3.4.8c0 1.2-1.7 1.5-1.7 2.8m0 2.5h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <span>Rules</span>
+          </button>
+          <button type="button" class="btn-ghost" id="btn-restart-game" title="Restart Current Game">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10a6 6 0 1 0 1.8-4.2L4 7.5M4 3.5v4h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Restart</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="game-stage" class="game-stage" tabindex="-1">
+        <!-- Mounted game renders here -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>GameZone Arcade · Pure Web Platform (HTML5 / CSS3 / Canvas / Web Audio)</span>
+      <span>Progress saved automatically on this device</span>
+    </div>
+  </footer>
+
+  <!-- Modal Backdrop (Profile / Stats / How-to-Play) -->
+  <div class="modal-overlay" id="modal-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal Title</h3>
+        <button type="button" class="modal-close" id="btn-modal-close" aria-label="Close modal">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <!-- Scripts (ordered cleanly, file:// compatible) -->
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/gemini.js"></script>
+  <script defer src="js/artwork.js"></script>
+  <script defer src="js/games/tictactoe.js"></script>
+  <script defer src="js/games/rps.js"></script>
+  <script defer src="js/games/quiz.js"></script>
+  <script defer src="js/games/snake.js"></script>
+  <script defer src="js/games/brickbreaker.js"></script>
+  <script defer src="js/games/game2048.js"></script>
+  <script defer src="js/games/memory.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
